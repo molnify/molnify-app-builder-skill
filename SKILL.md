@@ -3,7 +3,7 @@ name: molnify-app-builder
 description: "Build, convert, validate, and style Molnify apps: spreadsheet-driven web applications where Excel or Google Sheets formulas drive the logic and colored cells define inputs, outputs, charts, and actions. Use when creating a Molnify app from scratch, converting an existing spreadsheet into one, validating or styling an app, or answering questions about how Molnify apps work."
 license: Apache-2.0
 metadata:
-  version: 1.1.13
+  version: 1.1.14
 ---
 
 # Molnify App Development Guide
@@ -554,6 +554,31 @@ Insert or update a row in a specific database table with explicit column mapping
 
 Uses INSERT ... ON DUPLICATE KEY UPDATE for upsert behavior. Automatically adds `_molnify_user_email`, `_molnify_application_id`, `_molnify_user_ip` columns.
 
+**Insert Range (`type: insertrange`)**
+Insert or update many rows at once: each row of a range becomes one database row.
+| Property | Description | Default |
+|----------|-------------|---------|
+| `tablename` | Target table name (include `data_` prefix) | (required) |
+| `range` | Defined name or address with sheet (`Lines!A2:D100`), or a formula returning either. No header row, at most 100,000 rows | (required) |
+| `columns` | Comma-separated, left to right across the range. `name`/`.name` value column, `k.name` key column. Empty slot skips a range column | (required) |
+| `rows` | Write exactly the first N rows. Without it, rows with every listed column empty are skipped | - |
+| `saveIp` | TRUE to save user IP address | "true" |
+
+- With `k.` columns it upserts, like `insertrow`. An empty key is sent as NULL, so on `recordId` that row gets a new ID.
+- Empty values are left out of the row: column default on insert, stored value kept on update.
+- All rows are saved in one transaction, in range order. Values are the cells' displayed text, as with `insertrow`.
+- Every cell in the range is evaluated on each run, so size the range to what the app needs.
+
+Example - save order lines, updating loaded rows and adding new ones:
+```
+type: insertrange
+title: Save lines
+tablename: data_my-app_0
+range: orderLines
+columns: k.recordId, product, qty, price
+successCalculate: TRUE
+```
+
 #### Download Query Action (`type: downloadquery`)
 Download SQL query results as a file.
 | Property | Description | Default |
@@ -899,4 +924,4 @@ Use `var=variableName` to store validation dropdown options in a JavaScript vari
 
 ---
 
-*This is v1.1.13 of the skill, published 2026-11-18. Installed copies are version-pinned; to update to the latest release, re-run `npx skills add https://app.molnify.com` (see `README.md`).*
+*This is v1.1.14 of the skill, published 2026-12-01. Installed copies are version-pinned; to update to the latest release, re-run `npx skills add https://app.molnify.com` (see `README.md`).*

@@ -94,7 +94,7 @@ _NEAR_MISS_TOLERANCE = 40
 
 KNOWN_ACTION_TYPES = {
     'email', 'http', 'scenariosave', 'generatereport', 'generatefile',
-    'addrecord', 'insertrow', 'downloadquery', 'createesign', 'multiple',
+    'addrecord', 'insertrow', 'insertrange', 'downloadquery', 'createesign', 'multiple',
     'aiprompt', 'resetinputs',
 }
 
@@ -105,6 +105,7 @@ ACTION_REQUIRED_FIELDS = {
     'generatereport': ['template'],
     'generatefile': ['template'],
     'downloadquery': ['query'],
+    'insertrange': ['tablename', 'range', 'columns'],
     'createesign': ['template', 'provider'],
     'aiprompt': ['model', 'prompt'],
 }

@@ -77,13 +77,13 @@ This creates table `data_<appId>_0` with the four columns plus system columns.
 
 ## Writing Data
 
-Use `insertrow` or `addrecord` actions to write to database tables. See the Actions Reference for full details.
+Use `insertrow` or `addrecord` actions to write a row to a database table, and `insertrange` to write many rows from a range. See the Actions Reference for full details.
 
 ### Table name convention
 
-Always use the full table name including `data_` prefix in all contexts: `RecordTableName` metadata, `insertrow.tablename`, autofill SQL, and `downloadquery` SQL. Tables created by `DataTable.N` are named `data_<appId>_N` (e.g., `data_my-app_0`).
+Always use the full table name including `data_` prefix in all contexts: `RecordTableName` metadata, `insertrow.tablename`, `insertrange.tablename`, autofill SQL, and `downloadquery` SQL. Tables created by `DataTable.N` are named `data_<appId>_N` (e.g., `data_my-app_0`).
 
-The `insertrow` action auto-adds `data_` if missing, but the other contexts do not. To avoid confusion, always include it.
+The `insertrow` and `insertrange` actions auto-add `data_` if missing, but the other contexts do not. To avoid confusion, always include it.
 
 ### Date inputs and database storage
 
