@@ -3,7 +3,7 @@ name: molnify-app-builder
 description: "Build, convert, validate, and style Molnify apps: spreadsheet-driven web applications where Excel or Google Sheets formulas drive the logic and colored cells define inputs, outputs, charts, and actions. Use when creating a Molnify app from scratch, converting an existing spreadsheet into one, validating or styling an app, or answering questions about how Molnify apps work."
 license: Apache-2.0
 metadata:
-  version: 1.1.14
+  version: 1.1.15
 ---
 
 # Molnify App Development Guide
@@ -437,6 +437,7 @@ Send emails via Mailjet.
 | `subject` | Email subject | "Email from an app on Molnify!" |
 | `content` | Plain text body | - |
 | `contentHTML` | HTML body (overrides `content` if both set) | - |
+| `replyTo` | Reply-To address, a single email. Empty means none; an invalid address fails the action | - |
 
 Either `content` or `contentHTML` should be provided. If neither is set, a default placeholder message is sent. Default success message: "Email sent!"
 
@@ -445,7 +446,7 @@ Either `content` or `contentHTML` should be provided. If neither is set, a defau
 contentHTML: ="<h1>Your BMI: "&App!B4&"</h1><p>Category: "&App!B5&"</p>"
 ```
 
-**Limitations:** No CC/BCC, no attachments, no reply-to address. Recipients are split on `,` and `;` without trimming whitespace - use `"a@x.com,b@x.com"` not `"a@x.com, b@x.com"`.
+**Limitations:** No CC/BCC, no attachments. Recipients are split on `,` and `;` without trimming whitespace - use `"a@x.com,b@x.com"` not `"a@x.com, b@x.com"`.
 
 #### HTTP Action (`type: http`)
 Make HTTP requests to external APIs.
@@ -496,6 +497,7 @@ Generate PDF reports from templates. Runs asynchronously. The template syntax de
 | `to` | Email recipient (sends email with report link) | - |
 | `content` | Plain text email body (use `{{urlToReport}}` placeholder) | - |
 | `contentHTML` | HTML email body (use `{{urlToReport}}` placeholder) | - |
+| `replyTo` | Reply-To address for the email, a single email | - |
 | `saveIp` | FALSE to not save user IP in metadata | "true" |
 
 **PDF rendering properties:**
@@ -924,4 +926,4 @@ Use `var=variableName` to store validation dropdown options in a JavaScript vari
 
 ---
 
-*This is v1.1.14 of the skill, published 2026-12-01. Installed copies are version-pinned; to update to the latest release, re-run `npx skills add https://app.molnify.com` (see `README.md`).*
+*This is v1.1.15 of the skill, published 2026-12-21. Installed copies are version-pinned; to update to the latest release, re-run `npx skills add https://app.molnify.com` (see `README.md`).*
