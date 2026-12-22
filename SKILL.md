@@ -3,7 +3,7 @@ name: molnify-app-builder
 description: "Build, convert, validate, and style Molnify apps: spreadsheet-driven web applications where Excel or Google Sheets formulas drive the logic and colored cells define inputs, outputs, charts, and actions. Use when creating a Molnify app from scratch, converting an existing spreadsheet into one, validating or styling an app, or answering questions about how Molnify apps work."
 license: Apache-2.0
 metadata:
-  version: 1.1.15
+  version: 1.1.16
 ---
 
 # Molnify App Development Guide
@@ -734,7 +734,7 @@ Metadata cells (purple) configure application-wide settings.
 | `Website` | Website URL |
 | `Version` | Version string |
 | `Description` | App description (shown in app info modal) |
-| `Reference` | Reference/documentation URL (shows reference button if set) |
+| `Reference` | In-depth description of the app, shown as text in a modal from a reference button (the button appears if set) |
 
 ### Panel Customization
 | Property | Default | Description |
@@ -880,7 +880,7 @@ function saveToken() {
 | `HeaderHidden` | FALSE | TRUE to hide the app header row |
 | `InputPanelSmall` | FALSE | TRUE for narrower input panel (33% width instead of 50%) |
 | `InputPanelFixed` | FALSE | TRUE to keep input panel fixed while scrolling |
-| `PanelsFixed` | FALSE | TRUE to keep both panels fixed while scrolling |
+| `PanelsFixed` | FALSE | TRUE to stop users from rearranging the panels by dragging their headings |
 | `OutputBoxPanelHidden` | FALSE | TRUE to collapse output panel by default |
 | `OnlyAppNameInPageTitle` | FALSE | TRUE for page title "AppName" instead of "AppName - Molnify" |
 | `ClearClipboardAtReset` | FALSE | TRUE to clear copied values when reset button clicked |
@@ -926,4 +926,4 @@ Use `var=variableName` to store validation dropdown options in a JavaScript vari
 
 ---
 
-*This is v1.1.15 of the skill, published 2026-12-21. Installed copies are version-pinned; to update to the latest release, re-run `npx skills add https://app.molnify.com` (see `README.md`).*
+*This is v1.1.16 of the skill, published 2026-12-22. Installed copies are version-pinned; to update to the latest release, re-run `npx skills add https://app.molnify.com` (see `README.md`).*
